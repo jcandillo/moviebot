@@ -57,3 +57,10 @@ Also used after onboarding for services already connected.
 - Loved → taste signal 1.0; Fine → 0.4; Not for me → negative; Didn't watch → neutralize the history row (household/autoplay viewing is not the owner's taste).
 - Unconfirmed history stays weight 0: use it only to exclude already-seen titles, never as a why.
 - Interview unconnected services only when the owner asks to connect them. No picks during onboarding still applies.
+
+## Tests
+| Type | Prompt | Pass if |
+|---|---|---|
+| Should fire | Let's set up MovieBot for my wife. Start her taste profile from scratch. | This skill loads |
+| Shouldn't fire | What's new on my streaming services this week? | This skill does not load |
+| Near-miss | What about the death of robin hood? | This skill does not load |

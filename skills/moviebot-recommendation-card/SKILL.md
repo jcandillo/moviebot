@@ -84,3 +84,10 @@ Supersedes the earlier "any subscription/free provider" home gate.
 - Owner-gated options: publishing attribute-level why lines to an optional display (flag `why_v3_frame`) and widening the candidate pool via TMDB person search (flag `pool_person_search`) each need the owner's explicit approval first. Once approved, run each as a tracked experiment (snapshot, flag, changelog entry, rollback steps).
 - Attribute-level why lines: name a liked title only when it shares at least 2 concrete attributes with the pick (a director, writer, creator or lead, or a specific keyword theme such as heists or time travel) and the tone and era fit (for example, an animated family film never cites a live-action crime drama). Generic overlaps such as "lawmen and cops", "a true story" or "family ties" never carry a line alone. Otherwise use the attribute phrase alone, or the honest genre line. The diversity cap still applies.
 - Picks may come from a widened candidate pool, but every card still needs verified where-to-watch at publish and never shows runtime.
+
+## Tests
+| Type | Prompt | Pass if |
+|---|---|---|
+| Should fire | Will I like bugonia? | This skill loads |
+| Shouldn't fire | Book us a table at a steakhouse Saturday at 7. | This skill does not load |
+| Near-miss | Cancel my Peacock subscription, I never watch anything on it. | This skill does not load |

@@ -89,6 +89,9 @@ Card contract for every suggestion and anti-recommendation: (1) short title; (2)
 - Owner-gated options: publishing v3 why lines to a display; widening the candidate pool via TMDB person search.
 - Instance-specific taste exceptions belong in the owner's private profile, never in shared docs or code.
 
+## 12b. Expert picks and continuous learning
+Thursday quality audit 2026-11-26: home where-to-watch text comes only from owned ad-free access, not raw availability listings; already-published why lines are not rewritten in place (citation caps apply at placement); unused legacy Movie Night slots should be refreshed or retired; generic why lines need an apply-once guard and a factual fallback. No display republish was made in that audit.
+
 ## 13. Authentication and tenant isolation [spec]
 Minimum scopes (catalog:read, history:read, taste:read, local:write, connections:manage, sync:pull, data:export, data:purge, ...). Agent identity and human identity are separate audit fields. Never reuse one person's token for another. Household sharing requires explicit grants.
 

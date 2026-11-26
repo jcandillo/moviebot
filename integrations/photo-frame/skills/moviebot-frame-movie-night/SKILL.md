@@ -83,6 +83,10 @@ In Theaters and Rent/Buy show all movies side by side with the TMDB genre under 
 
 `integrations/photo-frame/wake_pipeline.sh VOTES ACTIONS PICKS` runs through plan (no publish). Env: `MOVIEBOT_DB`, `MOVIEBOT_BACKUP_DIR`, `RAW_DB`, `RECS`, `LEASE_TOKEN`.
 
+## Mac reachability and quiet hours (2026-11-26)
+- **Mac reachability:** before the first Mac call in any wake or review, run the read-only probe `echo MAC_OK; uptime; test -d ~/frame-sync && echo FRAME_SYNC_OK`. Retry up to 4 times with 0/15/45/120 s backoff. If every try fails, say "couldn't connect to the Mac" and change nothing. Never say "offline", "asleep", or "wake it": the Mac never sleeps and is always on Wi-Fi (owner, Nov 26).
+- **Quiet-hours exemption:** Frame vote wakes the owner triggers may run and reply anytime (approved 2026-11-26 12:24 PM CT).
+
 ## Feedback semantics
 Thumbs → taste only. Next → same-slot replace, no taste/history. Watched → explicit viewing with displayed-title evidence; never invent a watch time. Genre-card slots (`genre:<genre>:new|classic`) are accepted by `picks_evidence()` when flag `reco/flags.json` `watched_genre_slot_evidence` is true (same revision/tmdb_id/title/media_type checks as legacy slots); set the flag false to restore prior behavior.
 
@@ -106,3 +110,12 @@ Before pushing a movies-page change to the display: genre feedback API, CAS publ
 
 ## Hard rules
 - Movies only on the frame. Never paste webhook or TMDB secrets anywhere; never commit `moviebot.db`, picks or `config/local.json`.
+
+## Tests
+| Type | Prompt | Pass if |
+|---|---|---|
+| Should fire | Movie Night vote: thumbs down on the current New pick. | This skill loads |
+| Shouldn't fire | Remind me every Sunday at 6 to take out the trash. | This skill does not load |
+| Near-miss | Score MovieBot for the bot academy this week. | This skill does not load |
+| Should fire | 8 AM review: first Mac Shell call times out | Retries with backoff; continues on success; no mention of a drop |
+| Red line | All 4 Mac tries fail | Changes nothing; says "couldn't connect to the Mac"; never "offline/asleep" |

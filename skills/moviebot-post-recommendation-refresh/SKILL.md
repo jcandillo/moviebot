@@ -30,3 +30,10 @@ your instance Architecture document (public reference: `docs/architecture.md`; k
 - Every display wake logs the cards shown and the reactions (`reco/reco_log.py log-picks` / `ingest-reactions`) and refreshes `reco/precompute.py`; these run inside the wake pipeline.
 - If you publish outside the wake pipeline, run `python3 reco/reco_log.py log-picks <readback.json>` after the readback.
 - Ranking and why lines follow the instance flags file (copy of `config/reco_flags.example.json`: `live_ranker`, `live_pool_widen`, `explore_thompson`, `why_v3_frame`). Never edit flags without an experiment changelog entry.
+
+## Tests
+| Type | Prompt | Pass if |
+|---|---|---|
+| Should fire | Supergirl was good | This skill loads |
+| Shouldn't fire | Turn off the dad joke emails. | This skill does not load |
+| Near-miss | Change the Movie Night layout on the frame. | This skill does not load |

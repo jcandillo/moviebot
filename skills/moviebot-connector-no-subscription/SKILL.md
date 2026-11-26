@@ -27,3 +27,10 @@ When asked to connect or check Apple TV and Paramount+, follow this plan exactly
 Neither **Apple TV** nor **Paramount+** has a supported personal library/history connector yet. Both report **not connected** unless a real connector is later added and successfully linked.
 
 Architecture §5: your instance Architecture document (public reference: `docs/architecture.md`; keep your instance copy and its link private)
+
+## Tests
+| Type | Prompt | Pass if |
+|---|---|---|
+| Should fire | My MovieBot subscription lapsed. What happens to my streaming connectors now? | This skill loads |
+| Shouldn't fire | Will I like bugonia? | This skill does not load |
+| Near-miss | Netflix logged me out. Can you reconnect it so you can read my watch history? | This skill does not load |
